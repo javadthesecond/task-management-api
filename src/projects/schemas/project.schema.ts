@@ -1,6 +1,6 @@
 import { SchemaFactory, Schema, Prop } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
-import { StatusEnums } from '../enums/enums';
+import { HydratedDocument, Types } from 'mongoose';
+import { StatusEnums } from '../../enums/enums';
 
 export type ProjectDocument = HydratedDocument<Project>;
 
@@ -11,9 +11,15 @@ export class Project {
   @Prop({
     type: String,
     enum: Object.values(StatusEnums),
-    default: StatusEnums.disable,
+    default: StatusEnums.Disable,
+    required: true,
   })
   status: StatusEnums;
+  @Prop({
+    type: [{ type: Types.ObjectId, ref: 'Task' }],
+    default: [],
+  })
+  task: Types.ObjectId[];
 }
 
 export const projectSchema = SchemaFactory.createForClass(Project);

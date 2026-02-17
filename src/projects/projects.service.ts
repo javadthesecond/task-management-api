@@ -1,26 +1,86 @@
-import { Injectable } from '@nestjs/common';
-import { CreateProjectZodDto } from './dto/create-project-zod.dto';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import type { CreateProjectZodDto } from './dto/create-project-zod.dto';
 import { UpdateProjectZodDto } from './dto/update-project-zod.dto';
+import { InjectModel } from '@nestjs/mongoose';
+import { Project, ProjectDocument } from './schemas/project.schema';
+import { Model, QueryFilter } from 'mongoose';
+import { StatusEnums } from '../enums/enums';
 
 @Injectable()
 export class ProjectsService {
-  create(createProjectDto: CreateProjectZodDto) {
-    return 'This action adds a new project';
+  constructor(
+    @InjectModel(Project.name)
+    private readonly projectModel: Model<ProjectDocument>,
+  ) {}
+
+  async create(createProjectZodDto: CreateProjectZodDto) {
+    try {
+      const newProject = new this.projectModel(createProjectZodDto);
+      return await newProject.save();
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (error) {
+      throw new BadRequestException('Error creating project');
+    }
   }
 
-  findAll() {
-    return `This action returns all projects`;
+  async findAll(status?: StatusEnums, limit: number = 10, page: number = 1) {
+    const filter: QueryFilter<ProjectDocument> = {};
+
+    if (status) filter.status = status;
+
+    const skip = (page - 1) * limit;
+
+    const [items, total] = await Promise.all([
+      this.projectModel
+        .find(filter)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean()
+        .exec(),
+      this.projectModel.countDocuments(filter).exec(),
+    ]);
+
+    return {
+      items,
+      meta: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / total),
+        hashNextPage: page * limit < total,
+        hashPrevPage: page > 1,
+      },
+    };
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} project`;
+  async findOne(id: string) {
+    const project = await this.projectModel.findById(id);
+    if (!project)
+      throw new NotFoundException(`Project with id ${id} not found`);
+    return project;
   }
 
-  update(id: number, updateProjectDto: UpdateProjectZodDto) {
-    return `This action updates a #${id} project`;
+  async update(id: string, updateProjectDto: UpdateProjectZodDto) {
+    const exist = await this.projectModel
+      .findByIdAndUpdate(id, updateProjectDto, {
+        returnDocument: 'after',
+      })
+      .exec();
+    if (!exist) throw new NotFoundException(`Project with id ${id} not found`);
+
+    return exist;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} project`;
+  async remove(id: string) {
+    const exist = await this.projectModel.findByIdAndDelete(id).exec();
+    if (!exist) throw new NotFoundException(`Project with id ${id} not found`);
+    console.log(
+      `Project whit ID=>{ ${id} } || NAME=>{ ${exist.name} } was removed`,
+    );
   }
 }
