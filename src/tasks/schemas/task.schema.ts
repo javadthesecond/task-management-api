@@ -2,7 +2,7 @@ import { Schema, SchemaFactory, Prop } from '@nestjs/mongoose';
 import { HydratedDocument, Types } from 'mongoose';
 import { TaskEnums } from '../../enums/enums';
 
-export type TaskSchema = HydratedDocument<Task>;
+export type TaskDocument = HydratedDocument<Task>;
 
 @Schema()
 export class Task {

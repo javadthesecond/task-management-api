@@ -23,7 +23,7 @@ export class ProjectsService {
       return await newProject.save();
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
-      throw new BadRequestException('Error creating project');
+      throw new BadRequestException('خطا در ایجاد پروژه');
     }
   }
 
@@ -32,7 +32,7 @@ export class ProjectsService {
 
     if (status) filter.status = status;
 
-    const skip = (page - 1) * limit;
+    const skip: number = (page - 1) * limit;
 
     const [items, total] = await Promise.all([
       this.projectModel
@@ -59,9 +59,9 @@ export class ProjectsService {
   }
 
   async findOne(id: string) {
-    const project = await this.projectModel.findById(id);
+    const project = await this.projectModel.findById(id).populate('task');
     if (!project)
-      throw new NotFoundException(`Project with id ${id} not found`);
+      throw new NotFoundException(` پیدا نشد${id}پروژه با این ایدی`);
     return project;
   }
 
@@ -71,16 +71,14 @@ export class ProjectsService {
         returnDocument: 'after',
       })
       .exec();
-    if (!exist) throw new NotFoundException(`Project with id ${id} not found`);
+    if (!exist) throw new NotFoundException(` پیدا نشد${id}پروژه با این ایدی`);
 
     return exist;
   }
 
   async remove(id: string) {
     const exist = await this.projectModel.findByIdAndDelete(id).exec();
-    if (!exist) throw new NotFoundException(`Project with id ${id} not found`);
-    console.log(
-      `Project whit ID=>{ ${id} } || NAME=>{ ${exist.name} } was removed`,
-    );
+    if (!exist) throw new NotFoundException(` پیدا نشد${id}پروژه با این ایدی`);
+    console.log(`پروژه با ایدی ID=>{ ${id} } || اسم=>{ ${exist.name} }حذف شد`);
   }
 }
