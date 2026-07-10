@@ -61,7 +61,7 @@ export class TasksService {
         page,
         limit,
         total,
-        totalPages: Math.ceil(total / total),
+        totalPages: Math.ceil(total / limit),
         hashNextPage: page * limit < total,
         hashPrevPage: page > 1,
       },
