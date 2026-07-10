@@ -1,98 +1,252 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Task Management API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A RESTful task and project management API built with NestJS, MongoDB, Mongoose, and Zod.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The application allows users to create projects, attach tasks to projects, update their statuses, retrieve paginated results, and delete projects or tasks.
 
-## Description
+## Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Create, retrieve, update, and delete projects
+- Create, retrieve, update, and delete tasks
+- Associate tasks with projects
+- Filter projects and tasks by status
+- Paginated project and task listings
+- MongoDB document relationships
+- Zod request validation
+- Environment-based configuration
+- Docker Compose support for MongoDB
 
-## Project setup
+## Technologies
 
-```bash
-$ npm install
+- Node.js
+- TypeScript
+- NestJS
+- MongoDB
+- Mongoose
+- Zod
+- Docker
+
+## Project Structure
+
+```text
+src/
+├── common/
+│   └── pipes/
+├── config/
+├── enums/
+├── projects/
+│   ├── dto/
+│   ├── schemas/
+│   ├── projects.controller.ts
+│   ├── projects.module.ts
+│   └── projects.service.ts
+├── tasks/
+│   ├── dto/
+│   ├── schemas/
+│   ├── tasks.controller.ts
+│   ├── tasks.module.ts
+│   └── tasks.service.ts
+├── app.module.ts
+└── main.ts
 ```
 
-## Compile and run the project
+## Requirements
+
+Install the following before running the project:
+
+- Node.js 20 or later
+- npm
+- MongoDB, or Docker with Docker Compose
+
+## Installation
+
+Clone the repository:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone https://github.com/YOUR_USERNAME/task-management-api.git
+cd task-management-api
 ```
 
-## Run tests
+Install dependencies:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Create your environment file:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+cp .env.example .env
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Example environment configuration:
 
-## Resources
+```env
+PORT=3000
+MONGO_URI=mongodb://localhost:27017/task-management
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+## Running MongoDB with Docker
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Start MongoDB:
 
-## Support
+```bash
+docker compose up -d
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Stop MongoDB:
 
-## Stay in touch
+```bash
+docker compose down
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## Running the Application
+
+Development mode:
+
+```bash
+npm run start:dev
+```
+
+Production build:
+
+```bash
+npm run build
+npm run start:prod
+```
+
+The API is available at:
+
+```text
+http://localhost:3000/api/v1
+```
+
+## API Endpoints
+
+### Projects
+
+| Method | Endpoint               | Description                   |
+| ------ | ---------------------- | ----------------------------- |
+| POST   | `/api/v1/projects`     | Create a project              |
+| GET    | `/api/v1/projects`     | Get paginated projects        |
+| GET    | `/api/v1/projects/:id` | Get one project and its tasks |
+| PATCH  | `/api/v1/projects/:id` | Update a project              |
+| DELETE | `/api/v1/projects/:id` | Delete a project              |
+
+### Tasks
+
+| Method | Endpoint            | Description         |
+| ------ | ------------------- | ------------------- |
+| POST   | `/api/v1/tasks`     | Create a task       |
+| GET    | `/api/v1/tasks`     | Get paginated tasks |
+| GET    | `/api/v1/tasks/:id` | Get one task        |
+| PATCH  | `/api/v1/tasks/:id` | Update a task       |
+| DELETE | `/api/v1/tasks/:id` | Delete a task       |
+
+## Query Parameters
+
+Project listings support:
+
+```text
+GET /api/v1/projects?page=1&limit=10&status=enable
+```
+
+Task listings support:
+
+```text
+GET /api/v1/tasks?page=1&limit=10&status=doing
+```
+
+## Create a Project
+
+```http
+POST /api/v1/projects
+Content-Type: application/json
+```
+
+```json
+{
+  "name": "Portfolio Website",
+  "status": "enable"
+}
+```
+
+Available project statuses:
+
+```text
+enable
+disable
+```
+
+## Create a Task
+
+```http
+POST /api/v1/tasks
+Content-Type: application/json
+```
+
+```json
+{
+  "title": "Build authentication",
+  "description": "Create the login and registration endpoints",
+  "status": "set",
+  "projectId": "MONGODB_PROJECT_ID"
+}
+```
+
+Available task statuses:
+
+```text
+set
+doing
+done
+cancel
+```
+
+## Scripts
+
+```bash
+npm run start:dev
+npm run build
+npm run start:prod
+npm run lint
+npm run lint:fix
+npm run format
+npm run format:check
+npm run test
+npm run test:cov
+```
+
+## Current Limitations
+
+This project is intended as a learning and portfolio project.
+
+The current version does not include:
+
+- Authentication
+- User ownership
+- Role-based access control
+- Rate limiting
+- API documentation with Swagger
+- Complete automated test coverage
+- Production deployment configuration
+
+These should be added before using the API in a real production environment.
+
+## Future Improvements
+
+- Add JWT authentication
+- Add project ownership
+- Add role-based authorization
+- Add Swagger/OpenAPI documentation
+- Add unit and end-to-end tests
+- Add task deadlines and priorities
+- Add project members
+- Add text search
+- Add soft deletion
+- Add MongoDB transactions
+- Add CI checks with GitHub Actions
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is licensed under the MIT License.
